@@ -200,7 +200,19 @@ public:
                                 "MIDI Output Target",
                                 "ChordVoice",
                                 [=](const char *output_label) -> void { this->set_output_by_name(output_label); },
-                                [=](void) -> const char * { return this->get_output_label(); }
+                                [=](void) -> const char * { return this->get_output_label(); },
+                                [=](const char* value, SL_PreparedValue& prepared) -> bool {
+                                    if (strcmp(value, "None") == 0)
+                                        return prepared.set(static_cast<BaseOutput*>(nullptr));
+                                    if (this->available_outputs != nullptr) {
+                                        for (auto* output : *this->available_outputs)
+                                            if (output->matches_label(value)) return prepared.set(output);
+                                    }
+                                    return false;
+                                },
+                                [=](const SL_PreparedValue& prepared) -> void {
+                                    this->set_output_target(prepared.get<BaseOutput*>());
+                                }
                             ),
                             SL_SCOPE_SCENE | SL_SCOPE_PROJECT);
 
