@@ -185,8 +185,11 @@ bool load_from_slot(int slot) {
 }
 
 
+// A snapshot holds every setting tagged SL_SCOPE_CLIP: the sound (patterns, densities, parameter values,
+// the Turing notes), not the wiring (channels, CC numbers, inputs, outputs) or lock state. Same as a clip
+// on Nexus6, but for the whole device.
 bool save_to_snapshot(int slot) {
-    
+
     char filename[MAXFILEPATH];
     snprintf(filename, MAXFILEPATH, SNAPSHOT_SLOT_FILEPATH_FORMAT, slot);
 
@@ -195,7 +198,7 @@ bool save_to_snapshot(int slot) {
 
     // Keep the lock only around LittleFS transaction to minimise UI/input stall time.
     acquire_lock();
-    bool status = sl_save_to_file(settings_root, filename, SL_SCOPE_SNAPSHOT);
+    bool status = sl_save_to_file(settings_root, filename, SL_SCOPE_CLIP);
     release_lock();
 
     uint32_t micros_at_end_of_save = micros();
@@ -220,7 +223,7 @@ bool load_from_snapshot(int slot) {
 
     Serial_printf("Loading from snapshot slot %i (file %s)...\n", slot, filename);
     acquire_lock();
-    bool status = sl_load_from_file(filename, SL_SCOPE_SNAPSHOT);
+    bool status = sl_load_from_file(filename, SL_SCOPE_CLIP);
     release_lock();
 
     if (status) {

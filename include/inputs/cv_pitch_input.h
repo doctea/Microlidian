@@ -221,7 +221,7 @@ public:
                                 "ChordVoice",
                                 &this->enabled
                             ),
-                            SL_SCOPE_SCENE | SL_SCOPE_PROJECT);
+                            SL_SCOPE_SCENE | SL_SCOPE_CLIP | SL_SCOPE_PROJECT);
         }
     #endif
 };
