@@ -1,0 +1,46 @@
+;; Local library setup for developing Microlidian and the doctea libraries side by side.
+;;
+;; Copy this file to platformio_local.ini (which is gitignored). PlatformIO reads it after
+;; platformio.ini, and the [env] options below replace the public lib_deps, so the build uses
+;; the working copies in my_libraries instead of fresh downloads from GitHub.
+;; Change the path to wherever your copies live.
+
+[env]
+lib_extra_dirs =  
+	lib
+	C:\Users\doctea\Documents\Arduino\my_libraries		; working copies of the doctea libraries, shared between projects
+lib_deps = 
+	;; core support libraries
+	Adafruit TinyUSB Library		; Adafruit TinyUSB Library=https://github.com/doctea/Adafruit_TinyUSB_Arduino
+	ArxTypeTraits
+    functional-vlpp
+	; khoih-prog=https://github.com/khoih-prog/Functional-Vlpp@>=1.0.2
+    ; functional-vlpp=https://github.com/doctea/Functional-Vlpp
+	MIDI Library
+	SimplyAtomic=https://github.com/wizard97/SimplyAtomic
+	uClock  ; uClock=https://github.com/doctea/uClock#fix/external-sync
+
+	;; hardware support libraries
+	DAC8574=https://github.com/RobTillaart/DAC8574@^0.1.1
+	RobTillaart/ADS1X15@^0.5.0
+	TFT_eSPI
+
+	;; UI/storage dependencies
+	Bounce2@^2.71
+	Encoder
+	LittleFS
+	;SD @ 2.0.0
+
+	;; my custom libraries
+    ;https://github.com/doctea/foundling
+	;https://github.com/doctea/midihelpers
+	;https://github.com/doctea/mymenu
+    ;https://github.com/doctea/parameters
+	;https://github.com/doctea/saveloadlib
+    ;https://github.com/doctea/seqlib
+	foundling
+	midihelpers
+	mymenu
+	parameters
+	saveloadlib
+	seqlib
