@@ -1,5 +1,3 @@
-This work is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
 # Microlidian / μlidian
 
 WIP.
@@ -16,18 +14,34 @@ The aim here is to have a flexible and extensible MIDI generator based on the mu
 - TRS MIDI out for sending 16+ rhythm tracks to a MIDIMUSO-CV12 board (or other MIDI devices!).
 - (experimental) Time signature control
 
-## Requirements
+## Building
 
-- [mymenu](https://github.com/doctea/mymenu)
-- [midihelpers](https://github.com/doctea/midihelpers)
-- [parameters](https://github.com/doctea/parameters)
-- [seqlib](https://github.com/doctea/seqlib)
-- [patched Encoder library](https://github.com/doctea/Encoder) 
-- [Vortigont LinkedList library](https://github.com/vortigont/LinkedList)
-- ~~[patched bodme/TFT_eSPI library](https://github.com/doctea/TFT_eSPI)~~ dont think this needed anymore?
-- Adafruit TinyUSB library patched with my patch from https://github.com/adafruit/Adafruit_TinyUSB_Arduino/issues/238
-- vscode+platformio+earlephilhower core
-- the TFT_eSPI gfx library by Bodmer for fast DMA writes
+Builds use [PlatformIO](https://platformio.org/) with the earlephilhower Arduino core (fetched
+automatically through maxgerhardt's platform-raspberrypi).
+
+```sh
+git clone https://github.com/doctea/microlidian
+cd microlidian
+pio run -e microlidian_pcb
+pio run -e microlidian_pcb -t upload
+```
+
+`platformio.ini` fetches all the libraries from GitHub on the first build: the doctea libraries
+([foundling](https://github.com/doctea/foundling), [midihelpers](https://github.com/doctea/midihelpers),
+[parameters](https://github.com/doctea/parameters), [seqlib](https://github.com/doctea/seqlib),
+[mymenu](https://github.com/doctea/mymenu), [saveloadlib](https://github.com/doctea/saveloadlib)), doctea's
+forks of Encoder (RP2350 support), Adafruit TinyUSB
+([patch](https://github.com/adafruit/Adafruit_TinyUSB_Arduino/issues/238)), uClock and
+Functional-Vlpp, plus Bodmer's TFT_eSPI and the usual registry libraries.
+
+`megalidian` is the bigger version in development (Olimex Pico2-BB48 with PSRAM); it needs doctea's
+fork of platform-raspberrypi for that board definition, as noted in `platformio.ini`.
+
+### Developing the libraries alongside Microlidian
+
+Copy `platformio_local.ini.example` to `platformio_local.ini` and set the path to your working
+copies. PlatformIO reads it after `platformio.ini`, and its `lib_deps` and `lib_extra_dirs` replace
+the public ones. `platformio_local.ini` is gitignored.
 
 ## Hardware/PCB wiring
 
@@ -168,3 +182,12 @@ Seeed XIAO RP2040/RP2350 pins.  Counting clockwise starting from top-right:-
     - Quantisation/scale/key settings
     - OutputNodes
   - ParameterInputs (managed by ParameterManager)
+
+## Licence
+
+Copyright (c) Tristan Rowley.
+
+The firmware is licensed under the [GNU General Public License v3.0](LICENSE). You can use,
+change and share it, including in things you sell, as long as you publish the source of your
+version under the same licence. The doctea libraries it uses are under the Mozilla Public
+License 2.0. (This README previously said CC BY-SA 4.0.)
