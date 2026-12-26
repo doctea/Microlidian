@@ -374,6 +374,12 @@ void setup() {
                 parameter_manager->addParameters(shuffle_pattern_wrapper.getParameters());
             #endif
 
+            #ifdef ENABLE_SCALES
+                // the Harmony page's parameters (walk, root, mode, chord): without this their
+                // modulation slots show in the menu but are never applied
+                parameter_manager->addParameters(conductor->get_parameters());
+            #endif
+
             //Serial.println("..calling sequencer.getParameters()..");
             ParameterList *params = sequencer->getParameters();
             Debug_printf("after setting up sequencer parameters, free RAM is %u\n", freeRam());
